@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from "react"
 import { useInView } from "../hooks/useInView"
+import { useLanguage } from "../i18n/LanguageContext"
+import { translations } from "../i18n/translations"
 import SectionHeader from "./SectionHeader"
 import ProjectCard from "./ProjectCard"
 import { projects, getTechIcon } from "../data/projects"
@@ -7,6 +9,8 @@ import Section from "./Section"
 import { trackSectionView, trackProjectFilter } from "../utils/analytics"
 
 function Projects() {
+  const { language } = useLanguage()
+  const t = translations[language]
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.18, once: false })
   const hasTrackedRef = useRef(false)
   const sectionRef = useRef<HTMLElement>(null)
@@ -85,8 +89,8 @@ function Projects() {
           style={{ transitionDelay: inView ? "0ms" : "0ms" }}
         >
           <SectionHeader
-            title="PROJECTS"
-            description="A collection of my personal projects."
+            title={t.projects.title}
+            description={t.projects.description}
           />
         </div>
 
@@ -145,7 +149,7 @@ function Projects() {
                 }`}
                 style={{ transitionDelay: inView ? "0ms" : `${delayMs}ms` }}
               >
-                <ProjectCard project={project} isFiltered={isFiltered} />
+                <ProjectCard project={project} isFiltered={isFiltered} language={language} />
               </div>
             )
           })}

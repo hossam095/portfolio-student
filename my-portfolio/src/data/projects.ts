@@ -30,7 +30,7 @@ import { Code } from "lucide-react"
 
 export interface Project {
     title: string
-    description: string
+    description: { en: string; fr: string }
     techStack: string[]
     videoUrl?: string
     screenshotUrl?: string
@@ -126,28 +126,13 @@ export function getTechIcon(tech: string): IconType {
 
 export const projects: Project[] = [
     {
-        title: "Noire Winery Landing",
-        description: "A landing page for a winery built with React, TypeScript, and Tailwind CSS.",
-        techStack: ["React", "TypeScript", "Tailwind CSS"],
-        videoUrl: "https://youtu.be/a_s6j_zu4IM",
-        githubUrl: "https://github.com/mulgerehircum/winery-landing",
-        liveUrl: "https://noire-winery-landing-v1.vercel.app/",
-    },
-    {
-        title: "Ukraine War Map",
-        description: "An interactive map visualizing military activity in Ukraine, featuring timeline-based event filtering, choropleth data layers, and 3D landmark rendering.",
-        techStack: ["Vue 3", "TypeScript", "MapLibre GL", "Three.js", "Vite"],
-        videoUrl: "https://youtu.be/dnzZCy_sREk",
-        githubUrl: "https://github.com/mulgerehircum/ukraine-warmap",
-        liveUrl: "https://project-map-ruddy.vercel.app",
-    },
-    {
-        title: "PDFloom",
-        description: "A drag-and-drop PDF template designer: build data-bound layouts with gradients, tables, and charts, then generate PDFs on demand through an API. Includes a public template gallery with cloning and a freemium tier gate.",
-        techStack: ["Vue 3", "TypeScript", "Node.js", "MongoDB", "Vercel"],
-        screenshotUrl: "/pdfloom-screenshot.png",
-        githubUrl: "https://github.com/mulgerehircum/pdfloom-frontend",
-        liveUrl: "https://pdfloom-frontend.vercel.app",
+        title: "CinéMatch",
+        description: {
+            en: "A film recommendation web application with a database of 150 films. Recommendation engine based on similarity and mood, with advanced filters (genre, year, duration) and TMDB API integration for posters, synopses, and cast.",
+            fr: "Une application web de recommandation de films avec une base de données de 150 films. Moteur de recommandation basé sur la similarité et l'ambiance, avec des filtres avancés (genre, année, durée) et intégration de l'API TMDB pour les affiches, synopsis et casting.",
+        },
+        techStack: ["HTML5", "CSS3", "JavaScript", "Python", "SQL"],
+        githubUrl: "https://github.com/hossam095/cinematch",
     },
 ]
 

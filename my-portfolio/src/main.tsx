@@ -5,19 +5,22 @@ import App from './App.tsx'
 import Header from './Header.tsx'
 import Footer from './Footer.tsx'
 import VersionHistoryModal from './components/VersionHistoryModal.tsx'
+import { LanguageProvider } from './i18n/LanguageContext.tsx'
 
 function Root() {
   const [isVersionModalOpen, setIsVersionModalOpen] = useState(false)
 
   return (
     <StrictMode>
-      <Header />
-      <App />
-      <Footer onVersionClick={() => setIsVersionModalOpen(true)} />
-      <VersionHistoryModal 
-        isOpen={isVersionModalOpen} 
-        onClose={() => setIsVersionModalOpen(false)} 
-      />
+      <LanguageProvider>
+        <Header />
+        <App />
+        <Footer onVersionClick={() => setIsVersionModalOpen(true)} />
+        <VersionHistoryModal
+          isOpen={isVersionModalOpen}
+          onClose={() => setIsVersionModalOpen(false)}
+        />
+      </LanguageProvider>
     </StrictMode>
   )
 }

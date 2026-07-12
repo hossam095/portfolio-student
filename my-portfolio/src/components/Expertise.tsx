@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useInView } from "../hooks/useInView"
+import { useLanguage } from "../i18n/LanguageContext"
+import { translations } from "../i18n/translations"
 import SectionHeader from "./SectionHeader"
 import ExpertiseCard from "./ExpertiseCard"
 import { expertiseItems } from "../data/expertise"
@@ -7,6 +9,8 @@ import Section from "./Section"
 import { trackSectionView } from "../utils/analytics"
 
 function Expertise() {
+  const { language } = useLanguage()
+  const t = translations[language]
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.18, once: false })
   const hasTrackedRef = useRef(false)
 
@@ -25,8 +29,8 @@ function Expertise() {
           style={{ transitionDelay: inView ? "0ms" : "0ms" }}
         >
           <SectionHeader
-            title="EXPERTISE"
-            description="I care less about specific frameworks and more about how the UI, state, schemas and backend fit together into a predictable system."
+            title={t.expertise.title}
+            description={t.expertise.description}
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-5xl mx-auto w-full px-6">
@@ -39,8 +43,8 @@ function Expertise() {
                 style={{ transitionDelay: inView ? "0ms" : `${delayMs}ms` }}
               >
                 <ExpertiseCard
-                  title={item.title}
-                  description={item.description}
+                  title={item.title[language]}
+                  description={item.description[language]}
                   accentColor={index >= 3 ? "40" : "30"}
                 />
               </div>

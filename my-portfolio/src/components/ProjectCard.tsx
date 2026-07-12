@@ -4,13 +4,17 @@ import { ExternalLink, Github, Play } from "lucide-react"
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl, getTechIcon } from "../data/projects"
 import { trackProjectLinkClick } from "../utils/analytics"
 import type { Project } from "../data/projects"
+import type { Language } from "../i18n/LanguageContext"
+import { translations } from "../i18n/translations"
 
 interface ProjectCardProps {
   project: Project
   isFiltered?: boolean
+  language: Language
 }
 
-function ProjectCard({ project, isFiltered = false }: ProjectCardProps) {
+function ProjectCard({ project, isFiltered = false, language }: ProjectCardProps) {
+  const t = translations[language]
   const [videoLoaded, setVideoLoaded] = useState(false)
   const [thumbnailError, setThumbnailError] = useState(false)
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.1, once: false })
@@ -108,7 +112,7 @@ function ProjectCard({ project, isFiltered = false }: ProjectCardProps) {
       </div>
 
       {/* Description */}
-      <p className="text-zinc-400 text-sm leading-relaxed mb-4">{project.description}</p>
+      <p className="text-zinc-400 text-sm leading-relaxed mb-4">{project.description[language]}</p>
 
       {/* Links */}
       <div className="flex items-center gap-3">
@@ -122,7 +126,7 @@ function ProjectCard({ project, isFiltered = false }: ProjectCardProps) {
             aria-label={`View ${project.title} on GitHub`}
           >
             <Github className="w-4 h-4" />
-            <span>GitHub</span>
+            <span>{t.projects.github}</span>
           </a>
         )}
         {project.liveUrl && (
@@ -135,7 +139,7 @@ function ProjectCard({ project, isFiltered = false }: ProjectCardProps) {
             aria-label={`View live demo of ${project.title}`}
           >
             <ExternalLink className="w-4 h-4" />
-            <span>Link</span>
+            <span>{t.projects.link}</span>
           </a>
         )}
       </div>

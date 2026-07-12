@@ -7,23 +7,17 @@ export interface ContactItem {
 export const contactInfo: ContactItem[] = [
   {
     label: "Email",
-    value: "andrii.ponomarienko@gmail.com",
-    href: "mailto:andrii.ponomarienko@gmail.com",
+    value: "salahhoussam875@gmail.com",
+    href: "mailto:salahhoussam875@gmail.com",
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/ponomarenkoav",
-    href: "https://www.linkedin.com/in/ponomarenkoav",
+    value: "linkedin.com/in/hossam-salah-b32152337",
+    href: "https://www.linkedin.com/in/hossam-salah-b32152337",
   },
   {
     label: "GitHub",
-    value: "github.com/mulgerehircum",
-    href: "https://github.com/mulgerehircum",
-  },
-  {
-    label: "Fiverr",
-    value: "fiverr.com/s/jja64EZ",
-    href: "http://www.fiverr.com/s/jja64EZ",
+    value: "github.com/hossam095",
+    href: "https://github.com/hossam095",
   },
 ]
-

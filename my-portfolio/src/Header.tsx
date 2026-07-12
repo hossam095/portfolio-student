@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react"
+import { useLanguage } from "./i18n/LanguageContext"
+import { translations } from "./i18n/translations"
 
 function Header() {
+  const { language, toggleLanguage } = useLanguage()
+  const t = translations[language]
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [scrollDirection, setScrollDirection] = useState<"down" | "up">("down")
   const lastScrollYRef = useRef<number>(0)
@@ -157,23 +161,16 @@ function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center gap-2 px-6 py-4 backdrop-blur-md bg-black/20 border-b border-white/10">
         <div className="flex items-center gap-2">
-            <a href="https://www.razomforukraine.org/" className="group relative inline-flex w-5 h-5 items-center justify-center overflow-visible cursor-pointer transition-transform duration-300 hover:scale-125">
-              <svg className="absolute inset-0 w-full h-full transition-colors duration-300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path className="stroke-transparent group-hover:stroke-white transition-colors duration-300" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke"/>
-                <path className="fill-[#0057b7] group-hover:fill-red-500 transition-colors duration-300" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" style={{clipPath: 'inset(0% 0% 50% 0%)'}}/>
-                <path className="fill-[#ffd700] group-hover:fill-black transition-colors duration-300" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" style={{clipPath: 'inset(50% 0% 0% 0%)'}}/>
-              </svg>
-            </a>
             <span className="md:flex hidden font-medium tracking-wide text-zinc-400">
-              Frontend Developer · React / Vue / TS
+              {t.header.tagline}
             </span>
         </div>
         <div className="flex items-center gap-4">
             {[
-              { id: "about", label: "About" },
-              { id: "expertise", label: "Expertise" },
-              { id: "work", label: "Work" },
-              { id: "projects", label: "Projects" },
+              { id: "about", label: t.nav.about },
+              { id: "expertise", label: t.nav.expertise },
+              { id: "work", label: t.nav.work },
+              { id: "projects", label: t.nav.projects },
             ].map(item => (
               <button
                 key={item.id}
@@ -243,7 +240,14 @@ function Header() {
                   : "border-[#4DD7FA] bg-transparent text-zinc-200 hover:bg-[rgba(6,12,18,0.55)] hover:backdrop-blur-md hover:shadow-[inset_0_0_10px_1px_rgba(77,215,250,0.55)] hover:border-[#4DD7FA]/80 hover:text-zinc-300"
               }`}
             >
-              Contact me
+              {t.nav.contact}
+            </button>
+            <button
+              onClick={() => toggleLanguage()}
+              className="cursor-pointer border border-[#4DD7FA]/50 rounded-md px-3 py-2 text-xs font-semibold tracking-wide text-zinc-300 hover:border-[#4DD7FA] hover:text-white transition-all duration-300 focus:outline-none focus:shadow-[inset_0_0_7px_1px_rgba(77,215,250,0.55)]"
+              aria-label="Toggle language"
+            >
+              {language === "en" ? "FR" : "EN"}
             </button>
         </div>
       </header>

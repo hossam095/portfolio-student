@@ -1,26 +1,44 @@
 export interface WorkExperience {
-  company: string
-  role: string
-  period: string
+  company: { en: string; fr: string }
+  role: { en: string; fr: string }
+  period: { en: string; fr: string }
   location: string
-  responsibilities: string[]
+  responsibilities: { en: string; fr: string }[]
 }
 
-export const workExperience: WorkExperience = {
-  company: "Sirius.expert",
-  role: "Frontend Developer",
-  period: "December 2024 - Now",
-  location: "Chisinau, Moldova",
-  responsibilities: [
-    "Took ownership of the frontend codebase, implementing most of the current structure, shared patterns, and feature foundations",
-    "Built the editable table engine with inline validation, dynamic rows and drag-and-drop",
-    "Implemented multi-document tab editing for invoices/offers",
-    "Defined responsive behavior logic and implemented mobile-first adaptations for complex data-heavy screens.",
-    "Led a major structural rewrite, introducing clearer separation of concerns using MVC-inspired architecture",
-    "Established rigid-but-flexible best-practice patterns: composition-first components, schema-driven UI, predictable store-driven state flow",
-    "Designed and built multiple product landing pages with UX-first reasoning and performance-focused implementation",
-    "Architecture cleanup, shared store patterns, and continuous performance improvements",
-    "Maintained a high PR output and code ownership across the project's core features and architectural layers",
-  ],
-}
-
+export const education: WorkExperience[] = [
+  {
+    company: { en: "Université Lumière Lyon 2", fr: "Université Lumière Lyon 2" },
+    role: {
+      en: "Bachelor's Degree (Year 3) — Computer Science",
+      fr: "Licence (3e année) — Informatique",
+    },
+    period: { en: "Ongoing", fr: "En cours" },
+    location: "Lyon, France",
+    responsibilities: [
+      {
+        en: "Specializing in data science and web development",
+        fr: "Spécialisation en data science et développement web",
+      },
+    ],
+  },
+  {
+    company: { en: "DataCamp (online)", fr: "DataCamp (en ligne)" },
+    role: { en: "Data Science Training", fr: "Formation Data Science" },
+    period: { en: "2024 - Present", fr: "2024 - Présent" },
+    location: "Remote",
+    responsibilities: [
+      {
+        en: "Continuous certification: Python, statistics, machine learning",
+        fr: "Certification continue : Python, statistiques, machine learning",
+      },
+    ],
+  },
+  {
+    company: { en: "Scientific Baccalaureate (Mathematics)", fr: "Baccalauréat Scientifique (Mathématiques)" },
+    role: { en: "Highest Honours — 16.10/20", fr: "Mention Très Bien — 16.10/20" },
+    period: { en: "2022", fr: "2022" },
+    location: "Blida, Algeria",
+    responsibilities: [],
+  },
+]
