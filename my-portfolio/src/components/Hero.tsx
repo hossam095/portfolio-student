@@ -76,7 +76,7 @@ function Hero() {
               className={`inline-block transition-all duration-500 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-[6px]"}`}
               style={{ transitionDelay: `${idx * 6}ms` }}
             >
-              {ch === " " ? " " : ch}
+              {ch === " " ? " " : ch}
             </span>
           ))}
         </h1>
